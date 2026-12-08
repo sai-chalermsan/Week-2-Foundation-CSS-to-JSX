@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Set page metadata and load the shared styles and React JSX runtime. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Plans — JSX version</title>
@@ -10,33 +11,31 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 </head>
 <body>
+    <!-- React mounts the pricing page into this element. -->
     <div id="root"></div>
     <script type="text/babel" data-type="module">
-        // Components can be used INSIDE other components — this is called "composition"
-        // This Button component is small, but it keeps button styling/logic in one place
-        // "variant" defaults to "secondary" if not provided — this is called a default parameter
+        // Reuse button markup and default to the secondary style.
         function Button({ label, variant = "secondary" }) {
             return (
-                // Template literal (``) lets us build a className string with the variant value
+                // Add the chosen style variant to the shared button class.
                 <button className={`download-button ${variant}`}>{label}</button>
             );
         }
 
-        // Same card UI, written as a JSX component (HTML-like syntax inside JavaScript)
-        // This component is reusable - we can create multiple cards by passing different data
+        // Render one reusable pricing card from its content props.
         function PricingCard({ title, price, includesText, features, buttonText, buttonVariant }) {
             return (
-                // JSX uses "className" instead of "class" because "class" is a reserved word in JavaScript
+                // JSX uses className for CSS classes.
                 <div className="card">
-                    {/* Curly braces { } let you insert JavaScript expressions into JSX */}
+                    {/* Insert card content from the component props. */}
                     <h1 className="card-title">{title}</h1>
                     <p className="card-price">{price}</p>
                     <div className="card-content">
                         <p className="includes-text">{includesText}</p>
                         <ul className="features-list">
-                            {/* .map() loops through the features array and creates a <li> for each item */}
+                            {/* Create one list item per feature. */}
                             {features.map((feature, i) => (
-                                // "key" helps React track which items changed - using index (i) is OK for static lists
+                                // The key lets React track each item in this static list.
                                 <li key={i}>
                                     <span className="checkmark">✓</span>
                                     {feature}
@@ -44,15 +43,14 @@
                             ))}
                         </ul>
                     </div>
-                    {/* Using our Button component instead of a raw <button> element */}
+                    {/* Use the shared button component for this plan's action. */}
                     <Button label={buttonText} variant={buttonVariant} />
                 </div>
             );
         }
 
         function App() {
-            // In JSX, we separate DATA from PRESENTATION
-            // These objects hold all the content for each pricing card
+            // Keep each plan's content separate from the card layout.
             const hobbyPlan = {
                 title: 'Hobby',
                 price: 'Free',
@@ -76,12 +74,11 @@
             };
 
             return (
-                // <> is a React Fragment - it groups elements without adding extra HTML divs
+                // Group the page label and cards without adding a wrapper element.
                 <>
                     <p className="page-label"><strong>JSX version</strong> — same UI, built with components</p>
                     <div className="cards-container">
-                        {/* The spread operator {...hobbyPlan} passes all object properties as individual props */}
-                        {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
+                        {/* Pass each plan object's fields as card props. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
                     </div>
@@ -89,7 +86,7 @@
             );
         }
 
-        // This tells React to render our App component into the <div id="root"> element
+        // Render the app into the root element above.
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>

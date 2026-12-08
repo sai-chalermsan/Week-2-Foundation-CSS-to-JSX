@@ -1,9 +1,11 @@
+/* Remove browser defaults and use predictable element sizing. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Center the page content and provide the shared typography and background. */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f7f7f4;
@@ -14,15 +16,17 @@ body {
     padding: 20px;
 }
 
+/* Arrange the pricing cards side by side with space between them. */
 .cards-container {
     display: flex;
     flex-direction: row;
     gap: 24px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
 }
 
+/* Give each plan a consistent size, background, and vertical layout. */
 .card {
     display: flex;
     flex-direction: column;
@@ -34,11 +38,13 @@ body {
     flex-shrink: 0;
 }
 
+/* Stack the plan details above its action button. */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+/* Style the plan name. */
 .card-title {
     font-size: 22px;
     line-height: 28px;
@@ -47,6 +53,7 @@ body {
     margin-bottom: 8px;
 }
 
+/* Align the price and its optional billing period on one baseline. */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -54,32 +61,38 @@ body {
     align-items: baseline;
 }
 
+/* Emphasize the price amount while keeping it muted. */
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Keep the billing period smaller than the amount. */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Separate the included features from the button below. */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* Style the short label above each feature list. */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
     margin: 16px 0px;
 }
 
+/* Remove default bullets from the feature list. */
 .features-list {
     list-style: none;
     padding: 0;
 }
 
+/* Align each feature with its checkmark. */
 .features-list li {
     display: flex;
     align-items: center;
@@ -88,6 +101,7 @@ body {
     color: #26251e;
 }
 
+/* Style and space the checkmark before each feature. */
 .checkmark {
     color: #26251e;
     font-size: 14px;
@@ -95,6 +109,7 @@ body {
     font-weight: 400;
 }
 
+/* Set the shared shape, spacing, and interaction for both buttons. */
 .download-button {
     margin-top: auto;
     width: fit-content;
@@ -109,27 +124,33 @@ body {
     transition: background-color 0.2s ease;
 }
 
+/* Darken the secondary button when hovered. */
 .download-button:hover {
     background-color: #D8D6CE;
 }
 
+/* Keep the secondary button dark while pressed. */
 .download-button:active {
     background-color: #D8D6CE;
 }
 
+/* Give the primary action a high-contrast dark background. */
 .download-button.primary {
     background-color: #111;
     color: #fff;
 }
 
+/* Slightly lighten the primary button on hover. */
 .download-button.primary:hover {
     background-color: #333;
 }
 
+/* Keep the primary button in its pressed state. */
 .download-button.primary:active {
     background-color: #333;
 }
 
+/* Pin the page label at the top center of the viewport. */
 .page-label {
     position: fixed;
     top: 16px;
@@ -143,6 +164,7 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
+/* Add contrast to the label's emphasized text. */
 .page-label strong {
     color: #333;
 }

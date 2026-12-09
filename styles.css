@@ -149,6 +149,23 @@ body {
 .download-button.primary:active {
     background-color: #333;
 }
+/* Transparent background for tertiary button. */
+.download-button.tertiary {
+    background-color: transparent;
+    border: 1px solid #4e4d4d;
+    color: #333;
+}
+
+/* Slightly darken the tertiary button on hover. */
+.download-button.tertiary:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Keep the tertiary button in its pressed state. */
+.download-button.tertiary:active {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
 
 /* Pin the page label at the top center of the viewport. */
 .page-label {

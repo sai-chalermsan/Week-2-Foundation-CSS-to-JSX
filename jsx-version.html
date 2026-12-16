@@ -29,7 +29,10 @@
                 <div className="card">
                     {/* Insert card content from the component props. */}
                     <h1 className="card-title">{title}</h1>
-                    <p className="card-price">{price}</p>
+                    <p className="card-price">
+                        <span className="card-price-amount">{price}</span>
+                        {price.startsWith('$') && <span className="card-price-period">/mo.</span>}
+                    </p>
                     <div className="card-content">
                         <p className="includes-text">{includesText}</p>
                         <ul className="features-list">
@@ -61,7 +64,7 @@
             };
             const proPlan = {
                 title: 'Pro',
-                price: '$20/mo.',
+                price: '$20',
                 includesText: 'Everything in Hobby, plus:',
                 features: [
                     'Extended limits on Agent',
